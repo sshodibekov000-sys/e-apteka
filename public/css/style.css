@@ -1,0 +1,654 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f5f9ff;
+  color: #2f3640;
+}
+/* ===== HEADER ===== */
+.main-header {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+}
+
+/* 1-qavat */
+.top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 25px;
+  background-color: #284485; /* to‘q ko‘k */
+}
+.top-header .logo {
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+.top-header .logo img {
+  height: 45px;
+}
+.top-header .logo span {
+  margin-left: 10px;
+  font-size: 22px;
+  font-weight: 700;
+}
+.navbar ul {
+  display: flex;
+  list-style: none;
+  gap: 15px;
+  margin: 0;
+  padding: 0;
+}
+.navbar ul li a {
+  color: #fff;
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+.navbar ul li a:hover {
+  background-color: #1f326d;
+  transform: translateY(-2px);
+}
+
+/* 2-qavat (oq rangga o‘tuvchi gradient) */
+.bottom-header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 8px 25px;
+  background: linear-gradient(to bottom, #284485 0%, #ffffff 100%);
+}
+.navbar-bottom ul {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.navbar-bottom ul li a {
+  color: #284485;
+  text-decoration: none;
+  font-size: 14px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  background-color: rgba(255,255,255,0.8);
+  transition: all 0.3s;
+}
+.navbar-bottom ul li a:hover {
+  background-color: rgba(255,255,255,1);
+  transform: translateY(-2px);
+}
+.account-btn {
+  font-weight: 600;
+  background-color: #fff;
+}
+.account-btn:hover {
+  background-color: #f0f0f0;
+}
+
+/* Banner */
+.banner {
+  position: relative;
+  width: 100%;
+  height: 500px;
+}
+
+.banner-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Yozuv banner ichida markazda */
+.banner-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #fff;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+.slogan-title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.slogan-text {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.btn-view {
+  background-color: #284485;
+  color: #fff;
+  padding: 12px 30px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-view:hover {
+  background-color: #3a5abf;
+}
+
+/* Qidiruv bo‘limi */
+.search-section {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px 0;
+  border-radius: 12px;
+}
+
+.search-form {
+  display: inline-flex;
+  border: 2px solid #284485;
+  border-radius: 8px;
+  overflow: hidden;
+  background: rgba(40,68,133,0.1);
+}
+
+#searchInput {
+  padding: 12px 15px;
+  font-size: 16px;
+  border: none;
+  outline: none;
+  width: 300px;
+  background: transparent;
+  color: #284485;
+}
+
+.search-btn {
+  background: #284485;
+  border: none;
+  padding: 0 15px;
+  cursor: pointer;
+  font-size: 18px;
+  color: #fff;
+}
+
+.search-btn:hover {
+  background-color: #3a5abf;
+}
+
+/* Autocomplete */
+.suggestions-list {
+  list-style: none;
+  padding: 0;
+  margin: 5px auto 0;
+  border: 1px solid #284485;
+  max-width: 300px;
+  border-radius: 8px;
+  background: #fff;
+  position: absolute;
+  z-index: 10;
+}
+
+.suggestions-list li {
+  padding: 10px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+.suggestions-list li:hover {
+  background: #284485;
+  color: #fff;
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .slogan-title {
+    font-size: 28px;
+  }
+  .slogan-text {
+    font-size: 16px;
+  }
+  #searchInput {
+    width: 200px;
+  }
+}
+
+/* OMMABOP DORILAR BO‘LIMI */
+.products-section {
+  padding: 60px 0;
+  background-color: #f7faff;
+  text-align: center;
+}
+
+/* --- Sarlavha --- */
+.products-section h2 {
+  color: #004aad;
+  font-size: 30px;
+  margin-bottom: 40px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-align: center;
+  position: relative;
+  display: inline-block;
+}
+
+.products-section h2::after {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 3px;
+  background-color: #0077cc;
+  bottom: -8px;
+  left: 20%;
+  border-radius: 2px;
+}
+
+/* --- Dorilar konteyneri --- */
+.products-container {
+  display: flex;
+  justify-content: center;
+  gap: 20px; /* oraliqni kichikroq qildik */
+  flex-wrap: wrap;
+}
+
+/* --- Har bir karta --- */
+.product-card {
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  width: 230px;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.product-card h3 {
+  margin-top: 10px;
+  color: #004aad;
+  font-size: 18px;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #444;
+  margin: 8px 0;
+}
+
+.product-card span {
+  display: block;
+  font-weight: bold;
+  color: #0077cc;
+  margin-bottom: 8px;
+}
+
+.product-card button {
+  background: #0077ff;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.product-card button:hover {
+  background: #005dc1;
+}
+/* 💙 Aksiya va chegirmalar bo‘limi (ko‘k rang uslubida) */
+.discounts-section {
+  padding: 60px 80px;
+  background: linear-gradient(180deg, #e3f2fd, #bbdefb);
+  text-align: center;
+}
+
+.discounts-section h2 {
+  font-size: 2rem;
+  color: #0d47a1;
+  font-weight: 700;
+  margin-bottom: 40px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* 🔹 Karta konteyneri */
+.discounts-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* 🔹 Har bir karta */
+.discount-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 360px;
+}
+
+.discount-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(33,150,243,0.3);
+}
+
+/* 🔹 Rasm */
+.discount-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* 🔹 Matn qismi */
+.discount-content {
+  padding: 20px;
+  text-align: left;
+}
+
+.discount-content h3 {
+  font-size: 1.3rem;
+  color: #1565c0;
+  margin-bottom: 10px;
+}
+
+.discount-content p {
+  color: #333;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+.discount-content .discount-date {
+  display: block;
+  color: #555;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.discount-content a {
+  color: #0d47a1;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.discount-content a:hover {
+  text-decoration: underline;
+}
+
+/* ⏳ Taymer dizayni */
+.timer {
+  background: #e3f2fd;
+  border: 1px solid #90caf9;
+  border-radius: 10px;
+  color: #0d47a1;
+  font-weight: 600;
+  padding: 8px;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+/* ===== YANGILIKLAR (NEWS) BO'LIMI ===== */
+.news-section {
+  background: #ffffff;
+  padding: 60px 0;
+  color: #073763;
+  text-align: center;
+}
+
+.news-section .container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.news-section h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  color: #013a63;
+  font-weight: 700;
+}
+
+.news-intro {
+  color: #465e7a;
+  margin-bottom: 30px;
+  font-size: 15px;
+}
+
+/* Grid */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+/* Card */
+.news-card {
+  background: #f7fbff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(3, 44, 95, 0.06);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.news-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.news-body {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.news-date {
+  font-size: 13px;
+  color: #6b7b8f;
+  margin-bottom: 8px;
+}
+
+.news-body h3 {
+  font-size: 18px;
+  margin: 0 0 8px;
+  color: #033e6b;
+}
+
+.news-body p {
+  font-size: 14px;
+  color: #3f556e;
+  margin: 0 0 12px;
+  line-height: 1.45;
+  flex: 1;
+}
+
+/* read more */
+.read-more {
+  align-self: flex-start;
+  text-decoration: none;
+  color: #0077cc;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.read-more:hover {
+  background: rgba(0, 119, 204, 0.08);
+  color: #004a80;
+}
+
+/* footer button */
+.news-footer {
+  margin-top: 22px;
+}
+
+.btn-outline {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 25px;
+  border: 1px solid #0077cc;
+  color: #0077cc;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-outline:hover {
+  background: #0077cc;
+  color: #fff;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+  .news-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .news-grid { grid-template-columns: 1fr; }
+  .news-card img { height: 200px; }
+}
+
+/* 🌍 Xarita bo‘limi */
+.map-section {
+  background: #f0f8ff; /* yumshoq ko‘k fon */
+  padding: 40px 20px;
+  text-align: center;
+  border-top: 3px solid #007bff;
+  border-bottom: 3px solid #007bff;
+}
+
+.map-section h2 {
+  color: #007bff;
+  font-size: 28px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+.map-section p {
+  color: #333;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.map-section iframe {
+  width: 100%;
+  height: 400px;
+  border: none;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* 🔘 Google Maps’da ochish tugmasi */
+.map-section a {
+  display: inline-block;
+  background: #007bff;
+  color: #fff;
+  text-decoration: none;
+  padding: 10px 25px;
+  margin-top: 15px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.map-section a:hover {
+  background: #0056b3;
+  transform: translateY(-2px);
+}
+
+/* 📱 Responsiv holat (telefonlar uchun) */
+@media (max-width: 600px) {
+  .map-section h2 {
+    font-size: 22px;
+  }
+
+  .map-section iframe {
+    height: 300px;
+  }
+
+  .map-section a {
+    padding: 8px 18px;
+    font-size: 15px;
+  }
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  background-color: #284485;
+  color: #ffffff;
+  padding: 40px 20px 15px 20px;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.footer-column h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid rgba(255,255,255,0.2);
+  padding-bottom: 6px;
+}
+.footer-column p {
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 8px;
+  color: #eaeaea;
+}
+.footer-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-column ul li {
+  margin-bottom: 6px;
+}
+.footer-column ul li a {
+  color: #d9e4ff;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+.footer-column ul li a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  margin-top: 30px;
+  padding-top: 12px;
+  font-size: 13px;
+  color: #d3dbf7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+}
